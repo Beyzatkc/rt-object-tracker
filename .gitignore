@@ -1,0 +1,18 @@
+# C++ ve CLion derleme dosyaları
+cmake-build-*/
+.idea/
+*.o
+*.out
+
+# Python sanal ortam ve önbellek
+venv/
+.venv/
+__pycache__/
+
+# Yapay Zeka Modelleri ve Veri Setleri (GitHub limitine takılmamak için)
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+datasets/
