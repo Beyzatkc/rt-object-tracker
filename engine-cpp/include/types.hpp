@@ -1,0 +1,5 @@
+
+#ifndef ENGINE_CPP_TYPES_HPP
+#define ENGINE_CPP_TYPES_HPP
+
+#endif //ENGINE_CPP_TYPES_HPP

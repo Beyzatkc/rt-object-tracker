@@ -1,0 +1,8 @@
+//
+// Created by beyza on 30.11.2026.
+//
+
+#ifndef ENGINE_CPP_VIDEO_SOURCE_HPP
+#define ENGINE_CPP_VIDEO_SOURCE_HPP
+
+#endif //ENGINE_CPP_VIDEO_SOURCE_HPP
