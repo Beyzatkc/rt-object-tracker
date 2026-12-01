@@ -2,47 +2,52 @@
 #include <chrono>
 #include <opencv2/opencv.hpp>
 
-int main() {
-    // 0 genellikle dahili/varsayılan kamerayı açar.
-    // Video dosyası denemek istersen: cv::VideoCapture cap("/home/beyza/test.mp4");
-    cv::VideoCapture cap(0);
+#include "metrics_logger.hpp"
+#include "video_source.hpp"
 
-    if (!cap.isOpened()) {
-        std::cerr << "Hata: Kamera veya video acilamadi!" << std::endl;
+int main() {
+    tracker::VideoSource source(0);
+    if (!source.isOpened() ){
+        std::cerr << "[HATA] Goruntu kaynagi acilamadi!" << std::endl;
         return -1;
     }
-
+    tracker::MetricsLogger logger("baseline_metrics.csv");
     cv::Mat frame;
-    auto oncekiZaman = std::chrono::steady_clock::now();
+    int frame_id = 0;
 
-    while (true) {
-        cap >> frame; // Kameradan yeni bir kare (frame) oku
-        if (frame.empty()) {
-            std::cout << "Goruntu akisi bitti veya kare bos geldi." << std::endl;
-            break;
-        }
+    auto prev_time = std::chrono::steady_clock::now();
 
-        // Kare basina gecen sureyi olcup FPS hesapla
-        auto simdikiZaman = std::chrono::steady_clock::now();
-        double gecenSureMs = std::chrono::duration<double, std::milli>(simdikiZaman - oncekiZaman).count();
-        oncekiZaman = simdikiZaman;
+    while (source.readFrame(frame)) {
+        auto frame_start = std::chrono::steady_clock::now();
 
-        double fps = (gecenSureMs > 0.0) ? (1000.0 / gecenSureMs) : 0.0;
+        tracker::FrameMetrics metrics;
+        metrics.frame_id = ++frame_id;
 
-        // Ekrana FPS bilgisini yazdir
-        std::string fpsMetni = "FPS: " + std::to_string(static_cast<int>(fps));
-        cv::putText(frame, fpsMetni, cv::Point(20, 40),
-                    cv::FONT_HERSHEY_SIMPLEX, 1.0, cv::Scalar(0, 255, 0), 2);
+        //ilerde buraya eklenecekler
+        //1.Adaptif Ön işleme metrics.preprocess_ms
+        //2.TensorRT cıkarım metrics.inference_ms
+        //3. Takip/Kalman/PID metrics.postprocess_ms
 
-        cv::imshow("RT Object Tracker - Camera Feed", frame);
+        auto now = std::chrono::steady_clock::now();
+        metrics.total_ms = std::chrono::duration<double, std::milli>(now - prev_time).count();
+        prev_time = now;
+        metrics.fps = (metrics.total_ms > 0.0) ? (1000.0 / metrics.total_ms) : 0.0;
+        logger.log(metrics);
 
-        // 'q' tusuna basildiginda donguden cik
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(1)
+            << "FPS: " << metrics.fps << " | Total: " << metrics.total_ms << " ms";
+
+        cv::putText(frame, oss.str(), cv::Point(20, 35),
+                    cv::FONT_HERSHEY_SIMPLEX, 0.7, cv::Scalar(0, 255, 0), 2);
+
+        cv::imshow("RT Object Tracker [Baseline v0.1]", frame);
+
         if (cv::waitKey(1) == 'q') {
             break;
         }
     }
-
-    cap.release();
     cv::destroyAllWindows();
+    std::cout << "Toplam " << frame_id << " kare islendi ve baseline_metrics.csv kaydedildi." << std::endl;
     return 0;
 }
