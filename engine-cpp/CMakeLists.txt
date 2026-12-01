@@ -2,14 +2,22 @@ cmake_minimum_required(VERSION 3.20)
 project(engine_cpp)
 
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 
 find_package(OpenCV REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
-add_executable(engine_cpp src/main.cpp
+add_executable(engine_cpp
+        src/main.cpp
         include/types.hpp
         include/video_source.hpp
         src/video_source.cpp
+        include/metrics_logger.hpp
+)
+target_include_directories(engine_cpp PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${OpenCV_INCLUDE_DIRS}
 )
 
 target_link_libraries(engine_cpp ${OpenCV_LIBS})
