@@ -14,6 +14,8 @@ add_executable(engine_cpp
         include/video_source.hpp
         src/video_source.cpp
         include/metrics_logger.hpp
+        include/adaptive_preprocessor.hpp
+        src/adaptive_preprocessor.cpp
 )
 target_include_directories(engine_cpp PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
