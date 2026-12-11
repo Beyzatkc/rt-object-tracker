@@ -13,7 +13,7 @@ int main() {
         return -1;
     }
     tracker::AdaptivePreprocessor preprocessor;
-    tracker::MetricsLogger logger("baseline_metrics.csv");
+    tracker::MetricsLogger logger("adaptive_preproc_metrics.csv");
     cv::Mat frame;
     int frame_id = 0;
 
