@@ -7,12 +7,12 @@
 - **Normalization:** `pixel / 255.0` (Float32, range `[0.0, 1.0]`)
 
 ## 2. Model Output Specification (YOLOv11)
-- **Shape:** `[1, 4 + num_classes, 8400]`
+- **Shape:** `[1, 4 + num_classes, 8400]` -> 2 sınıf ile `[1, 6, 8400]`
 - **Box Format:** `[cx, cy, w, h]` (Center X, Center Y, Width, Height)
 
 ## 3. Class Mapping (Taslak - Veri setine göre güncellenecek)
-- `0`: target_primary (Örn: UAV / Araç)
-- `1`: target_secondary
+- `0`: uav
+- `1`: bird
 
 ## 4. Artifact Sharing
 - `.pt`, `.onnx`, `.engine` ve test videoları Git'e yüklenmez.

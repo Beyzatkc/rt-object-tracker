@@ -1,0 +1,12 @@
+{
+  "model_path": "models/uav_bird_640_n_ep50_best.onnx",
+  "source": "../datasets/uav_bird_merged/test/images/uav_00032_jpg.rf.a96266aea32a6dd143065595ef26e5be.jpg",
+  "runs": 100,
+  "avg_preprocess_ms": 1.144,
+  "avg_inference_ms": 5.085,
+  "avg_postprocess_ms": 0.053,
+  "avg_total_ms": 6.283,
+  "avg_fps": 159.17,
+  "avg_uav_detections": 1.00,
+  "avg_bird_detections": 0.00
+}

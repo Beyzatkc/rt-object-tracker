@@ -1,0 +1,19 @@
+{
+  "model_path": "models/uav_bird_640_n_ep50_best.onnx",
+  "source": "test_videos/uav.mp4",
+  "cuda_enabled": true,
+  "conf_thresh": 0.35,
+  "frames_processed": 989,
+  "frames_with_detection": 883,
+  "total_uav_detections": 787,
+  "total_bird_detections": 125,
+  "avg_decode_ms": 3.230,
+  "avg_preprocess_ms": 2.130,
+  "avg_inference_ms": 5.658,
+  "p95_inference_ms": 5.816,
+  "avg_postprocess_ms": 0.061,
+  "avg_total_ms": 11.079,
+  "p95_total_ms": 11.968,
+  "max_total_ms": 85.566,
+  "avg_fps": 90.26
+}
