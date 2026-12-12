@@ -16,6 +16,9 @@ add_executable(engine_cpp
         include/metrics_logger.hpp
         include/adaptive_preprocessor.hpp
         src/adaptive_preprocessor.cpp
+        include/detector.hpp
+        include/onnx_detector.hpp
+        src/onnx_detector.cpp
 )
 target_include_directories(engine_cpp PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
