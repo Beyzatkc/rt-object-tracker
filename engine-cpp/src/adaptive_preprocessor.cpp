@@ -46,7 +46,7 @@ namespace tracker {
         if (!low_light_active_ && stats.brightness < config_.brightness_enter) {
             low_light_active_ = true;
             // mod suan acıksa ve parlaklık sınırın ustundeyse mod kapanır
-        } else if (low_contrast_active_ && stats.brightness > config_.brightness_exit) {
+        } else if (low_light_active_ && stats.brightness > config_.brightness_exit) {
             low_light_active_ = false;
         }// iki kosul da saglanmadıgı ıcın emvcut duurm değismez acıksa acık kapalıysa kapalı kalır
 

@@ -15,4 +15,5 @@ __pycache__/
 *.engine
 *.mp4
 *.avi
+*.csv
 datasets/
