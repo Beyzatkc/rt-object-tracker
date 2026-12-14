@@ -19,6 +19,10 @@ add_executable(engine_cpp
         include/detector.hpp
         include/onnx_detector.hpp
         src/onnx_detector.cpp
+        include/kalman_box_tracker.hpp
+        src/kalman_box_tracker.cpp
+        include/byte_tracker.hpp
+        src/byte_tracker.cpp
 )
 target_include_directories(engine_cpp PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
