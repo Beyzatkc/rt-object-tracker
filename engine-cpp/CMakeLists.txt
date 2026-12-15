@@ -23,6 +23,10 @@ add_executable(engine_cpp
         src/kalman_box_tracker.cpp
         include/byte_tracker.hpp
         src/byte_tracker.cpp
+        include/pid_controller.hpp
+        src/pid_controller.cpp
+        include/target_locker.hpp
+        src/target_locker.cpp
 )
 target_include_directories(engine_cpp PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
